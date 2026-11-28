@@ -137,7 +137,9 @@ describe("directionsUrl", () => {
   });
 
   it("falls back to the phone's maps app", () => {
-    expect(directionsUrl(cafe, null, "ios")).toBe("maps://?q=Corner%20Roast&ll=-37.8,144.9");
+    expect(directionsUrl(cafe, null, "ios")).toBe(
+      "https://maps.apple.com/?q=Corner%20Roast&ll=-37.8,144.9",
+    );
     expect(directionsUrl(cafe, null, "android")).toBe(
       "geo:-37.8,144.9?q=-37.8,144.9(Corner%20Roast)",
     );

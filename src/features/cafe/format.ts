@@ -71,7 +71,11 @@ export function openStatus(
   return { kind: "open", until: today ? closingTime(today) : null };
 }
 
-/** The maps link from Google, else a link that opens the phone's own maps app. */
+/**
+ * The maps link from Google, else a link that opens the phone's own maps app. On iOS this is Apple's
+ * https link, not `maps://`: iOS refuses `maps://` when Apple Maps is deleted or restricted, while
+ * the https link opens Maps if it is there and Safari if not.
+ */
 export function directionsUrl(
   cafe: { name: string; lat: number; lng: number },
   mapsUri: string | null | undefined,
@@ -79,7 +83,7 @@ export function directionsUrl(
 ): string {
   if (mapsUri) return mapsUri;
   const name = encodeURIComponent(cafe.name);
-  if (os === "ios") return `maps://?q=${name}&ll=${cafe.lat},${cafe.lng}`;
+  if (os === "ios") return `https://maps.apple.com/?q=${name}&ll=${cafe.lat},${cafe.lng}`;
   if (os === "android") return `geo:${cafe.lat},${cafe.lng}?q=${cafe.lat},${cafe.lng}(${name})`;
   return `https://www.google.com/maps/search/?api=1&query=${cafe.lat},${cafe.lng}`;
 }
